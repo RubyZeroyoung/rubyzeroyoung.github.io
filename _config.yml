@@ -1,0 +1,85 @@
+title: 红玉的Blog
+subtitle: 游戏开发记录
+description: 游戏设计与游戏开发记录
+keywords:
+author: 红玉
+language: zh-CN
+timezone: Asia/Shanghai
+
+url: https://rubyzeroyoung.github.io
+root: /
+permalink: :year/:month/:day/:title/
+permalink_defaults:
+pretty_urls:
+  trailing_index: true
+  trailing_html: true
+
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: ''
+filename_case: 0
+render_drafts: false
+post_asset_folder: true
+relative_link: false
+future: true
+syntax_highlighter: highlight.js
+highlight:
+  line_number: true
+  auto_detect: false
+  tab_replace: ''
+  wrap: true
+  hljs: false
+prismjs:
+  preprocess: true
+  line_number: true
+  tab_replace: ''
+
+marked:
+  prependRoot: true
+  postAsset: true
+
+index_generator:
+  path: ''
+  per_page: 10
+  order_by: -date
+archive_generator:
+  per_page: 10
+  yearly: true
+  monthly: true
+  daily: false
+category_generator:
+  per_page: 10
+tag_generator:
+  per_page: 10
+
+feed:
+  type:
+    - atom
+    - rss2
+  path:
+    - atom.xml
+    - rss.xml
+  limit: 20
+  hub:
+  content: true
+  content_limit: 140
+  content_limit_delim: ' '
+  order_by: -date
+
+theme: particlex
+
+deploy:
+  type: ''
