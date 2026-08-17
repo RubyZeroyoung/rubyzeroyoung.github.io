@@ -30,13 +30,11 @@ npm run check
 
 构建结果位于 `public/`。
 
-## 首次发布
+## 发布
 
-1. 创建名为 `rubyzeroyoung.github.io` 的 GitHub 仓库。
-2. 确认 `_config.yml` 中的 `url` 为 `https://rubyzeroyoung.github.io`。
-3. 将本地 `main` 分支推送到该仓库。
-4. 在仓库的 **Settings → Pages → Build and deployment** 中将 **Source** 设为 **GitHub Actions**。
-5. 在 Actions 页面确认 `Build and deploy Pages` 成功完成。
+1. 将本地 `main` 分支推送到 `RubyZeroyoung/rubyzeroyoung.github.io`。
+2. 在仓库的 **Settings → Pages → Build and deployment** 中将 **Source** 设为 **GitHub Actions**。
+3. 在 Actions 页面确认 `Build and deploy Pages` 成功完成。
 
 ## 视觉主题
 

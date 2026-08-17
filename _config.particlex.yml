@@ -1,0 +1,57 @@
+favicon: /images/avatar.jpg
+avatar: /images/avatar.jpg
+
+background:
+  - /images/background.jpg
+
+menu:
+  首页:
+    icon: fa-solid fa-house
+    url: /
+  档案:
+    icon: fa-solid fa-id-card
+    url: /about
+  分类:
+    icon: fa-solid fa-box-archive
+    url: /categories
+  文章:
+    icon: fa-solid fa-bookmark
+    url: /archives
+  标签:
+    icon: fa-solid fa-tags
+    url: /tags
+
+home:
+  subtitle: 游戏开发记录
+
+footer:
+  since: 2022
+  icon:
+    name: fa-solid fa-font-awesome
+    animated: true
+    color: '#66afef'
+  powered:
+    enable: true
+  beian:
+    enable: false
+
+plugins:
+  busuanzi:
+    enable: true
+    site_uv: true
+    site_pv: true
+    page_pv: true
+  mathjax:
+    enable: false
+  katex:
+    enable: false
+  lazyload:
+    enable: true
+    loading: /images/Loading1.gif
+  highlight:
+    enable: true
+    line_number: true
+    copy: true
+
+cdn:
+  enable: true
