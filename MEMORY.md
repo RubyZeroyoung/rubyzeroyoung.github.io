@@ -22,6 +22,7 @@
 - 使用 Hexo 8.1.2；Node 主版本同时由 `.nvmrc`、`package.json` engines 和 Actions 约束为 24。
 - 初始主题使用 npm 管理的官方 Landscape，先保证发布链路稳定，后续再选择正式视觉主题。
 - GitHub Actions 在 Pull Request 和 `main` 推送时构建，仅在推送到 `main` 时发布；构建后额外检查 `public/index.html`，防止空产物假通过。
+- GitHub 仓库 **Settings → Pages → Build and deployment → Source** 已切换为 **GitHub Actions**；线上只发布工作流生成的 `public/` artifact，禁止恢复为从 `main` 根目录直接发布，否则会绕过 Hexo 构建并展示错误内容。
 - Dependabot 每周分组检查 npm 与 GitHub Actions 依赖更新。
 - GitHub 用户名为 `RubyZeroyoung`，用户主页仓库为 `rubyzeroyoung.github.io`，规范站点地址为 `https://rubyzeroyoung.github.io`。
 - 正式视觉主题改为 Vivia；固定上游提交 `330da6f5ce586963659e1b9b3e3531e54f4a7d7a` 并将源码内置于 `themes/vivia/`。上游 Hexo 版已停止活跃维护，本站采用固定版本与本地审计修订，不自动追踪主分支。
@@ -34,7 +35,6 @@
 
 ## 待确认项
 
-- GitHub 仓库 **Settings → Pages → Build and deployment → Source** 仍需从旧的分支发布切换为 **GitHub Actions**；当前自定义发布成功，但旧 `pages build and deployment` 会产生一个多余失败记录。
 - 是否购买和绑定真正的自定义域名；`robby.github.io` 属于 GitHub 用户命名空间，不能作为当前账户的自定义域名使用。
 - 正式个人头像或 Logo；当前关于页使用“红”字占位。
 
