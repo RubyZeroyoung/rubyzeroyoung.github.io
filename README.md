@@ -24,6 +24,10 @@ npx hexo new page "页面名称"
 
 ## 图形化管理
 
+Windows 下直接双击项目根目录的 `打开管理台.bat`。启动器会检查 Node.js、npm、Git、依赖与端口；缺少 Node.js 24 时会从官网下载安装经过 SHA-256 校验的便携版到项目内部，然后启动服务并打开浏览器。首次运行需要联网，之后可直接复用。
+
+也可以通过命令行启动：
+
 ```powershell
 npm run admin
 ```

@@ -26,6 +26,7 @@
 - GitHub 用户名为 `RubyZeroyoung`，用户主页仓库为 `rubyzeroyoung.github.io`，规范站点地址为 `https://rubyzeroyoung.github.io`。
 - 正式视觉主题改为 YoruKumo；主题没有可靠 npm 发布，故固定上游提交 `c9099014e2b2c4bb8f9aaddf06ca8d942e214c5c` 并将源码内置于 `themes/YoruKumo/`。
 - YoruKumo 的站点级图片统一由管理台配置并保存在 `source/images/`：首页头图、头像和 favicon 不再依赖主题目录的隐藏兜底；文章配图仍随文章资源目录管理。
+- Windows 管理台的正式入口为根目录 `打开管理台.bat`；它调用 `tools/start-admin.ps1` 检查环境、按 `.nvmrc` 自动准备项目内便携 Node.js、基于 lockfile 缓存依赖状态、选择端口、后台启动并打开浏览器。
 - 构建检查由 `tools/verify-build.mjs` 统一执行：拒绝 Hexo 日志中的假成功 `ERROR`、检查入口页，并验证生成 HTML 中的本地图片/CSS/JS 引用。
 - 远程仓库中恢复出的 4 篇历史文章及 63 个资源文件必须保留；文章使用 post asset folder，依赖 `scripts/markdown-image-paths.js` 转换编辑器友好的图片路径。
 - RSS、Atom 与 JSON Feed 均继续生成。
@@ -56,3 +57,4 @@
 - 本地管理台位于 `admin/`，通过 `npm run admin` 启动并只监听 `127.0.0.1:4173`；支持白名单配置编辑、Markdown 与素材上传、构建检查、Git 变更勾选及推送，不部署到公开站点。
 - 管理台发布必须先通过 `npm run check` 并生成 15 分钟有效的变更预览；Git 状态采用 NUL 分隔与非转义中文路径，只提交本次勾选文件，避免夹带既有暂存内容。
 - 用户要求管理台以内容可读性为先；界面采用固定导航、分区页面、真实图片预览和清晰操作层级，站点图片修改必须能在“外观与图片”中完成并立即预览。
+- 管理台启动必须适合换机后直接使用：自动下载只写入被 Git 忽略的 `.tools/`，校验 Node.js 官方 SHA-256，不修改系统 PATH 或执行策略；Git 缺失时允许编辑但明确提示无法发布。

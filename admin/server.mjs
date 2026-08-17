@@ -414,7 +414,7 @@ async function publish(payload, job) {
 
 async function handleApi(req, res, url) {
   if (url.pathname === '/api/session' && req.method === 'GET') {
-    return json(res, 200, { csrfToken }, { 'Set-Cookie': `blog_admin_csrf=${csrfToken}; Path=/; SameSite=Strict` });
+    return json(res, 200, { csrfToken, workspace: rootDir }, { 'Set-Cookie': `blog_admin_csrf=${csrfToken}; Path=/; SameSite=Strict` });
   }
   if (url.pathname === '/api/images' && req.method === 'GET') return json(res, 200, { images: await listImages() });
   if (url.pathname === '/api/images' && req.method === 'POST') return json(res, 201, await uploadSiteImage(await readJson(req, 28 * 1024 * 1024)));
