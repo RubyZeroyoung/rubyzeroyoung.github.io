@@ -24,8 +24,9 @@
 - GitHub Actions 在 Pull Request 和 `main` 推送时构建，仅在推送到 `main` 时发布；构建后额外检查 `public/index.html`，防止空产物假通过。
 - Dependabot 每周分组检查 npm 与 GitHub Actions 依赖更新。
 - GitHub 用户名为 `RubyZeroyoung`，用户主页仓库为 `rubyzeroyoung.github.io`，规范站点地址为 `https://rubyzeroyoung.github.io`。
-- 正式视觉主题改为 YoruKumo；主题没有可靠 npm 发布，故固定上游提交 `c9099014e2b2c4bb8f9aaddf06ca8d942e214c5c` 并将源码内置于 `themes/YoruKumo/`。
-- YoruKumo 的站点级图片统一由管理台配置并保存在 `source/images/`：首页头图、头像和 favicon 不再依赖主题目录的隐藏兜底；文章配图仍随文章资源目录管理。
+- 正式视觉主题改为 Vivia；固定上游提交 `330da6f5ce586963659e1b9b3e3531e54f4a7d7a` 并将源码内置于 `themes/vivia/`。上游 Hexo 版已停止活跃维护，本站采用固定版本与本地审计修订，不自动追踪主分支。
+- Vivia 的站点级图片统一由管理台配置并保存在 `source/images/`：首页横幅、头像、favicon 与新文章封面均可图形化选择，文章正文图片仍随文章资源目录管理；主题色相也由管理台配置。
+- Vivia 原有 `hexo-symbols-count-time` 依赖树包含中危漏洞，本站改用无外部依赖的本地字数统计，并新增适配当前内容结构的统计页。
 - Windows 管理台的正式入口为根目录 `打开管理台.bat`；它调用 `tools/start-admin.ps1` 检查环境、按 `.nvmrc` 自动准备项目内便携 Node.js、基于 lockfile 缓存依赖状态、选择端口、后台启动并打开浏览器。
 - 构建检查由 `tools/verify-build.mjs` 统一执行：拒绝 Hexo 日志中的假成功 `ERROR`、检查入口页，并验证生成 HTML 中的本地图片/CSS/JS 引用。
 - 远程仓库中恢复出的 4 篇历史文章及 63 个资源文件必须保留；文章使用 post asset folder，依赖 `scripts/markdown-image-paths.js` 转换编辑器友好的图片路径。
@@ -40,8 +41,7 @@
 ## 外部资源位置
 
 - 站点仓库：https://github.com/RubyZeroyoung/rubyzeroyoung.github.io
-- YoruKumo 上游：https://github.com/AsukaCC/YoruKumo
-- YoruKumo 上游 Git 元数据临时备份：`C:\Users\YANGJI~1\AppData\Local\Temp\codex-yorukumo-c9099014-git`。
+- Vivia 上游：https://github.com/saicaca/hexo-theme-vivia
 
 ## 踩坑与用户纠正
 
@@ -58,3 +58,4 @@
 - 管理台发布必须先通过 `npm run check` 并生成 15 分钟有效的变更预览；Git 状态采用 NUL 分隔与非转义中文路径，只提交本次勾选文件，避免夹带既有暂存内容。
 - 用户要求管理台以内容可读性为先；界面采用固定导航、分区页面、真实图片预览和清晰操作层级，站点图片修改必须能在“外观与图片”中完成并立即预览。
 - 管理台启动必须适合换机后直接使用：自动下载只写入被 Git 忽略的 `.tools/`，校验 Node.js 官方 SHA-256，不修改系统 PATH 或执行策略；Git 缺失时允许编辑但明确提示无法发布。
+- 主题更换不能只修改 Hexo 的主题名；必须同步迁移管理台字段、站点级图片入口、特殊页面与依赖安全策略，避免出现能构建但无法继续管理的半迁移状态。

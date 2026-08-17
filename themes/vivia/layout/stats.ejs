@@ -1,0 +1,58 @@
+<%
+  const posts = site.posts.toArray();
+  const categoryItems = site.categories.toArray().filter(item => item.length > 0).sort((a, b) => b.length - a.length);
+  const tagItems = site.tags.toArray().filter(item => item.length > 0).sort((a, b) => b.length - a.length);
+  const yearCounts = new Map();
+  posts.forEach(post => {
+    const year = post.date.year();
+    yearCounts.set(year, (yearCounts.get(year) || 0) + 1);
+  });
+  const years = Array.from(yearCounts.entries()).sort((a, b) => b[0] - a[0]);
+  const maxCategoryCount = Math.max(1, ...categoryItems.map(item => item.length));
+  const totalWords = collection_word_count(posts);
+%>
+
+<section class="stats-dashboard">
+  <header class="stats-hero">
+    <p class="stats-eyebrow">DESIGN ARCHIVE</p>
+    <h1><%= page.title %></h1>
+    <p>用文章、分类与时间，观察长期设计记录如何积累。</p>
+  </header>
+
+  <div class="stats-overview">
+    <article><strong><%= posts.length %></strong><span>篇文章</span></article>
+    <article><strong><%= categoryItems.length %></strong><span>个分类</span></article>
+    <article><strong><%= tagItems.length %></strong><span>个标签</span></article>
+    <article><strong><%= totalWords.toLocaleString('zh-CN') %></strong><span>累计字数</span></article>
+  </div>
+
+  <div class="stats-grid">
+    <section class="stats-card stats-categories">
+      <div class="stats-card-title"><span>01</span><h2>内容分布</h2></div>
+      <% categoryItems.forEach(category => { %>
+        <a class="stats-bar-row" href="<%- url_for(category.path) %>">
+          <div><span><%= category.name %></span><strong><%= category.length %></strong></div>
+          <i style="width: <%= Math.max(8, category.length / maxCategoryCount * 100) %>%"></i>
+        </a>
+      <% }) %>
+    </section>
+
+    <section class="stats-card">
+      <div class="stats-card-title"><span>02</span><h2>年度记录</h2></div>
+      <div class="stats-years">
+        <% years.forEach(([year, count]) => { %>
+          <a href="<%- url_for(`archives/${year}/`) %>"><strong><%= year %></strong><span><%= count %> 篇</span></a>
+        <% }) %>
+      </div>
+    </section>
+
+    <section class="stats-card stats-tags">
+      <div class="stats-card-title"><span>03</span><h2>关注主题</h2></div>
+      <div>
+        <% tagItems.forEach(tag => { %>
+          <a href="<%- url_for(tag.path) %>"><%= tag.name %><small><%= tag.length %></small></a>
+        <% }) %>
+      </div>
+    </section>
+  </div>
+</section>

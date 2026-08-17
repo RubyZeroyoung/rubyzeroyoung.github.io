@@ -32,7 +32,7 @@ Windows 下直接双击项目根目录的 `打开管理台.bat`。启动器会�
 npm run admin
 ```
 
-浏览器打开 `http://127.0.0.1:4173`，可以配置 YoruKumo 的首页头图、头像与站点图标，编辑常用站点文字，创建或上传 Markdown 文章与素材，并在完整构建通过后勾选变更、一键提交和推送。管理台只监听本机地址，不会随公开站点部署；详细安全边界见 `admin/README.md`。
+浏览器打开 `http://127.0.0.1:4173`，可以配置 Vivia 的首页横幅、头像、站点图标与主题色，编辑常用站点文字，创建或上传 Markdown 文章与素材，并在完整构建通过后勾选变更、一键提交和推送。管理台只监听本机地址，不会随公开站点部署；详细安全边界见 `admin/README.md`。
 
 ## 构建
 
@@ -50,8 +50,8 @@ npm run check
 
 ## 视觉主题
 
-当前使用 YoruKumo，主题源码固定在 `themes/YoruKumo/`，个性化配置位于 `_config.YoruKumo.yml`。主题源码与文章一起进入 GitHub，换机器后不会丢失。
+当前使用 Vivia，主题源码固定在 `themes/vivia/`，个性化配置位于 `_config.vivia.yml`。主题源码与文章一起进入 GitHub，换机器后不会丢失。
 
 站点级图片统一保存在 `source/images/` 并由管理台配置；文章配图仍随各自文章资源目录管理。主题目录里的图片只作为上游源码和默认素材保留。
 
-上游来源和固定提交记录在 `themes/YoruKumo/UPSTREAM.md`。更新主题必须在独立分支进行，并通过 `npm run check` 后再合并。
+上游来源、固定提交和本地安全修订记录在 `themes/vivia/UPSTREAM.md`。更新主题必须在独立分支进行，并通过 `npm run check` 后再合并。Vivia 上游已停止活跃维护，因此本站不自动追踪上游主分支。

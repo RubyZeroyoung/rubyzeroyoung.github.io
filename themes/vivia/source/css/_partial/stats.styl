@@ -1,0 +1,122 @@
+.stats-dashboard
+  color: var(--main-title)
+  display: flex
+  flex-direction: column
+  gap: block-margin
+
+.stats-hero, .stats-card, .stats-overview article
+  @extend $card
+
+.stats-hero
+  padding: 36px 40px
+  h1
+    font-size: 36px
+    line-height: 1.2
+    margin: 6px 0 12px
+  p:last-child
+    color: var(--neut-L75)
+    line-height: 1.7
+
+.stats-eyebrow
+  color: var(--primary)
+  font-size: 12px
+  font-weight: bold
+  letter-spacing: 3px
+
+.stats-overview
+  display: grid
+  grid-template-columns: repeat(4, minmax(0, 1fr))
+  gap: block-margin
+  article
+    padding: 24px
+    display: flex
+    flex-direction: column
+    gap: 8px
+  strong
+    color: var(--primary)
+    font-size: 30px
+    line-height: 1
+  span
+    color: var(--neut-L75)
+    font-size: 14px
+
+.stats-grid
+  display: grid
+  grid-template-columns: 1.2fr 0.8fr
+  gap: block-margin
+
+.stats-card
+  padding: 28px
+
+.stats-categories
+  grid-row: span 2
+
+.stats-card-title
+  display: flex
+  align-items: center
+  gap: 12px
+  margin-bottom: 24px
+  span
+    color: var(--primary)
+    font-size: 12px
+    font-weight: bold
+  h2
+    font-size: 22px
+    font-weight: bold
+
+.stats-bar-row
+  color: var(--main-title)
+  display: block
+  margin-top: 18px
+  div
+    display: flex
+    justify-content: space-between
+    margin-bottom: 8px
+  strong
+    color: var(--primary)
+  i
+    background: var(--primary)
+    border-radius: 99px
+    display: block
+    height: 6px
+    min-width: 8px
+
+.stats-years
+  display: grid
+  gap: 10px
+  a
+    background: var(--btn-bg)
+    border-radius: 10px
+    color: var(--main-title)
+    display: flex
+    justify-content: space-between
+    padding: 14px 16px
+    transition: background trans-style
+    &:hover
+      background: var(--btn-hover)
+  span
+    color: var(--neut-L75)
+
+.stats-tags > div:last-child
+  display: flex
+  flex-wrap: wrap
+  gap: 10px
+  a
+    @extend $text-btn
+    gap: 7px
+  small
+    color: var(--primary)
+
+@media mq-tablet
+  .stats-overview
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+
+@media mq-mobile
+  .stats-hero
+    padding: 28px
+    h1
+      font-size: 30px
+  .stats-overview, .stats-grid
+    grid-template-columns: 1fr
+  .stats-categories
+    grid-row: auto

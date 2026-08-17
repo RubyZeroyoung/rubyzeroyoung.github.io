@@ -1,0 +1,59 @@
+# 红玉个人主页的 Vivia 主题配置
+
+menu:
+  Home: /
+  Projects: /projects/
+  Posts: /posts/
+  Archives: /archives/
+  Stats: /stats/
+  About: /about/
+
+rss: /atom.xml
+
+home:
+  style: default
+
+favicon: /images/site/favicon.ico
+
+banner:
+  enable: true
+  url: /images/site/hero-game-design.png
+  position: center
+  onAllPages: false
+
+hue: 350
+
+avatar: /images/avatar.jpg
+author: 红玉
+subtitle: 游戏设计与创作记录
+links:
+  - name: GitHub
+    icon: fa-brands fa-github
+    url: https://github.com/RubyZeroyoung
+
+sidebar:
+  position: left
+  widgets:
+    normal:
+      - profile
+    sticky:
+      - category
+      - tag
+      - recent_posts
+
+archive_type: monthly
+recent_posts_limits: 5
+categories:
+  max_depth: 2
+
+comment:
+  valine:
+    enable: false
+  twikoo:
+    enable: false
+  waline:
+    enable: false
+
+gauges_analytics: false
+google_analytics: false
+baidu_analytics: false

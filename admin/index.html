@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>红玉 · YoruKumo 管理台</title>
+  <title>红玉 · Vivia 管理台</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
       <span class="brand-mark">红</span>
-      <div><strong>个人主页管理台</strong><small>YoruKumo · 本地工作区</small></div>
+      <div><strong>个人主页管理台</strong><small>Vivia · 本地工作区</small></div>
     </div>
     <div class="topbar-actions">
       <a class="site-link" href="https://rubyzeroyoung.github.io" target="_blank" rel="noreferrer">查看线上主页 ↗</a>
@@ -22,8 +22,8 @@
     <aside>
       <div class="theme-card">
         <span>当前主题</span>
-        <strong>YoruKumo</strong>
-        <small>夜色、留白与内容优先</small>
+        <strong>Vivia</strong>
+        <small>卡片、明暗主题与内容归档</small>
       </div>
       <nav aria-label="管理功能">
         <button class="nav-item active" data-view="overview"><span>01</span><b>总览</b><small>当前状态与快捷入口</small></button>
@@ -39,7 +39,7 @@
       <section class="view active" id="overview">
         <div class="overview-hero">
           <div class="hero-copy">
-            <p class="eyebrow">YORUKUMO CONTROL CENTER</p>
+            <p class="eyebrow">VIVIA CONTROL CENTER</p>
             <h1>清楚地管理主页，<br><em>专注地留下作品。</em></h1>
             <p class="lead">站点文字、网页图片、文章素材与发布流程集中在这里。每次发布前都会完整构建并展示实际变更。</p>
             <div class="hero-actions"><button class="primary" data-go="appearance">配置主页外观</button><button class="secondary" data-go="post">新建文章</button></div>
@@ -47,7 +47,7 @@
           <div class="hero-preview"><img id="overviewHeroImage" alt="当前主页横幅"><div><span>当前首页横幅</span><strong id="overviewSiteTitle">红玉</strong></div></div>
         </div>
         <div class="metric-grid">
-          <article><span>主题</span><strong>YoruKumo</strong><p>主题源码已固定并随仓库管理</p></article>
+          <article><span>主题</span><strong>Vivia</strong><p>主题源码已固定并随仓库管理</p></article>
           <article><span>站点图片</span><strong id="imageCount">—</strong><p>全部来自 source/images</p></article>
           <article><span>发布方式</span><strong>GitHub Actions</strong><p>构建成功后发布到 Pages</p></article>
         </div>
@@ -59,7 +59,8 @@
 
       <section class="view" id="appearance">
         <div class="page-head"><div><p class="eyebrow">APPEARANCE & MEDIA</p><h1>外观与图片</h1><p>网页图片统一从站点图片库选择。上传的新图片保存在 <code>source/images/site/</code>，不会被主题更新覆盖。</p></div><button class="primary" id="saveAppearance">保存外观</button></div>
-        <div class="notice"><strong>当前主题：YoruKumo</strong><span>初版已使用源码中的横幅、头像和图标。更换图片只修改配置，不需要改模板。</span></div>
+        <div class="notice"><strong>当前主题：Vivia</strong><span>横幅、头像、图标和主题色都从这里配置，不需要修改主题源码。</span></div>
+        <section class="panel"><div class="section-head"><div><h2>主题强调色</h2><p>拖动色相控制 Vivia 的按钮、标签和高亮颜色。</p></div><strong id="themeHueValue">350°</strong></div><label class="hue-control"><span>0° 红</span><input id="themeHue" type="range" min="0" max="360" step="1" value="350"><span>360° 红</span></label></section>
         <div class="image-role-grid" id="imageRoles"></div>
         <section class="panel media-panel">
           <div class="section-head"><div><h2>站点图片库</h2><p>这里的图片可用于横幅、头像和网站图标；文章内图片请在“文章管理”中上传。</p></div><label class="upload-button">＋ 上传站点图片<input type="file" id="siteImageUpload" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml,image/x-icon,.ico"></label></div>
@@ -71,7 +72,7 @@
         <div class="page-head"><div><p class="eyebrow">CONTENT SETTINGS</p><h1>文字与导航</h1><p>高频内容集中在这里；高级设置仍保留在原始配置文件中。</p></div><button class="primary" id="saveConfig">保存文字配置</button></div>
         <form id="configForm">
           <section class="panel"><div class="panel-title"><span>01</span><div><h2>站点身份</h2><p>用于浏览器标题、搜索摘要和页面署名。</p></div></div><div class="form-grid" id="siteFields"></div></section>
-          <section class="panel"><div class="panel-title"><span>02</span><div><h2>首页与个人信息</h2><p>控制 YoruKumo 首页文案和“关于”页面。</p></div></div><div class="form-grid" id="themeFields"></div></section>
+          <section class="panel"><div class="panel-title"><span>02</span><div><h2>首页与个人信息</h2><p>控制 Vivia 侧栏中的名称与创作方向。</p></div></div><div class="form-grid" id="themeFields"></div></section>
           <section class="panel"><div class="section-head"><div class="panel-title"><span>03</span><div><h2>导航菜单</h2><p>拖动暂未开放；可直接调整名称与链接顺序。</p></div></div><button type="button" class="small-button" id="addMenu">＋ 添加菜单</button></div><div id="menuList" class="menu-list"></div></section>
         </form>
       </section>
@@ -79,7 +80,7 @@
       <section class="view" id="post">
         <div class="page-head"><div><p class="eyebrow">WRITING WORKSPACE</p><h1>文章管理</h1><p>载入现有 Markdown 或直接写作；文章素材会跟随文章一起进入 GitHub。</p></div></div>
         <form id="postForm" class="panel writing-panel">
-          <div class="form-grid compact"><label><span>文章标题</span><small>显示在文章页与列表中</small><input name="title" required maxlength="120" placeholder="例如：开放世界的关卡节奏"></label><label><span>文件名</span><small>用于源码文件名，建议简短稳定</small><input name="slug" maxlength="80" placeholder="例如：open-world-level-rhythm"></label><label><span>标签</span><small>多个标签用逗号分隔</small><input name="tags" placeholder="关卡设计, 玩家体验"></label><label><span>分类</span><small>多个分类用逗号分隔</small><input name="categories" placeholder="设计笔记"></label></div>
+          <div class="form-grid compact"><label><span>文章标题</span><small>显示在文章页与列表中</small><input name="title" required maxlength="120" placeholder="例如：开放世界的关卡节奏"></label><label><span>文件名</span><small>用于源码文件名，建议简短稳定</small><input name="slug" maxlength="80" placeholder="例如：open-world-level-rhythm"></label><label><span>标签</span><small>多个标签用逗号分隔</small><input name="tags" placeholder="关卡设计, 玩家体验"></label><label><span>分类</span><small>多个分类用逗号分隔</small><input name="categories" placeholder="设计笔记"></label><label><span>首页封面</span><small>从站点图片库选择，可留空</small><select id="postCover" name="cover"><option value="">不设置封面</option></select></label></div>
           <div class="upload-strip"><label class="upload-button">载入 Markdown<input type="file" id="markdownFile" accept=".md,.markdown,text/markdown"></label><label class="upload-button">添加文章素材<input type="file" id="assetFiles" multiple accept="image/*,video/mp4,video/webm,.pdf,.zip"></label><span id="assetSummary">未选择素材 · 单个 ≤ 100 MB，总计 ≤ 160 MB</span></div>
           <label class="editor-field"><span>Markdown 正文</span><textarea name="content" rows="20" placeholder="# 从这里开始写…"></textarea></label>
           <div class="form-actions"><span>创建后不会自动发布，你仍可在发布页检查变更。</span><button type="submit" class="primary">创建文章</button></div>

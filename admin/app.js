@@ -14,18 +14,14 @@ const fieldDefinitions = {
     url: ['线上地址', 'GitHub Pages 的正式访问地址']
   },
   theme: {
-    title: ['首页名称', '显示在 YoruKumo 页头'],
-    'swiper.title': ['横幅文案', '首页横幅图片的说明文字'],
-    'about.name': ['个人名称', '关于页面的醒目署名'],
-    'about.description': ['个人介绍', '建议用一句话说明专业方向'],
-    'about.email': ['公开邮箱', '显示在关于页面，可点击复制'],
-    'about.github': ['GitHub 地址', '显示在关于页面的社交链接']
+    author: ['侧栏名称', '显示在 Vivia 个人信息卡中'],
+    subtitle: ['侧栏简介', '用一句话概括你的创作方向']
   }
 };
 
 const imageRoles = {
-  'swiper.image': { title: '首页横幅', help: '首页最主要的视觉画面，建议使用横向图片，比例约 5:2。', fit: 'cover' },
-  'about.avatar': { title: '个人头像', help: '显示在“关于”页面，建议使用正方形图片。', fit: 'cover', optional: true },
+  'banner.url': { title: '首页横幅', help: 'Vivia 首页最主要的视觉画面，建议使用横向图片，比例约 5:2。', fit: 'cover' },
+  avatar: { title: '个人头像', help: '显示在左侧个人信息卡中，建议使用正方形图片。', fit: 'cover', optional: true },
   favicon: { title: '网站图标', help: '浏览器标签和收藏夹中的小图标，推荐 ICO 或正方形 PNG。', fit: 'contain' }
 };
 
@@ -215,6 +211,16 @@ function renderMediaLibrary() {
   }
 }
 
+function renderPostCoverOptions() {
+  const select = $('#postCover');
+  if (!select) return;
+  const current = select.value;
+  select.innerHTML = '';
+  select.append(new Option('不设置封面', ''));
+  for (const item of imageLibrary) select.append(new Option(item.name, item.url));
+  if ([...select.options].some(option => option.value === current)) select.value = current;
+}
+
 async function readDataUrl(file) {
   return await new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -235,14 +241,17 @@ async function refreshImages() {
   imageLibrary = result.images;
   renderImageRoles();
   renderMediaLibrary();
+  renderPostCoverOptions();
   updateOverview();
 }
 
 function updateOverview() {
   $('#imageCount').textContent = String(imageLibrary.length);
   $('#overviewSiteTitle').textContent = configState.site.title || '红玉';
-  const hero = configState.images['swiper.image'];
+  const hero = configState.images['banner.url'];
   if (hero) $('#overviewHeroImage').src = imageProxy(hero);
+  $('#themeHue').value = String(configState.theme.hue ?? 350);
+  $('#themeHueValue').textContent = `${configState.theme.hue ?? 350}°`;
 }
 
 async function loadWorkspace() {
@@ -255,6 +264,7 @@ async function loadWorkspace() {
   config.menu.forEach(addMenuRow);
   renderImageRoles();
   renderMediaLibrary();
+  renderPostCoverOptions();
   updateOverview();
 }
 
@@ -271,7 +281,7 @@ $('#saveConfig').addEventListener('click', async () => {
     });
     await api('/api/config', { method: 'PUT', body: JSON.stringify(data) });
     configState.site = data.site;
-    configState.theme = data.theme;
+    configState.theme = { ...configState.theme, ...data.theme };
     configState.menu = data.menu;
     updateOverview();
     toast('文字与导航已保存');
@@ -280,9 +290,15 @@ $('#saveConfig').addEventListener('click', async () => {
 
 $('#saveAppearance').addEventListener('click', async () => {
   try {
-    await api('/api/config', { method: 'PUT', body: JSON.stringify({ images: configState.images }) });
-    toast('YoruKumo 外观图片已保存');
+    const hue = Number($('#themeHue').value);
+    await api('/api/config', { method: 'PUT', body: JSON.stringify({ images: configState.images, theme: { hue } }) });
+    configState.theme.hue = hue;
+    toast('Vivia 外观设置已保存');
   } catch (error) { toast(error.message, true); }
+});
+
+$('#themeHue').addEventListener('input', event => {
+  $('#themeHueValue').textContent = `${event.target.value}°`;
 });
 
 $('#siteImageUpload').addEventListener('change', async event => {
@@ -329,6 +345,7 @@ $('#postForm').addEventListener('submit', async event => {
     for (const file of files) assets.push(await readDataUrl(file));
     const payload = {
       title: form.get('title'), slug: form.get('slug'), content: form.get('content'),
+      cover: form.get('cover'),
       tags: form.get('tags').split(',').map(value => value.trim()).filter(Boolean),
       categories: form.get('categories').split(',').map(value => value.trim()).filter(Boolean), assets
     };

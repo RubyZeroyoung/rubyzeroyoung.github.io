@@ -20,8 +20,9 @@ const staticFiles = new Map([
 ]);
 
 const siteFields = ['title', 'subtitle', 'description', 'author', 'email', 'url'];
-const themeFields = ['title', 'swiper.title', 'about.name', 'about.description', 'about.email', 'about.github'];
-const imageFields = ['favicon', 'swiper.image', 'about.avatar'];
+const themeConfigPath = path.join(rootDir, '_config.vivia.yml');
+const themeFields = ['author', 'subtitle', 'hue'];
+const imageFields = ['favicon', 'banner.url', 'avatar'];
 const imageRoot = path.join(rootDir, 'source', 'images');
 const imageExtensions = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.ico']);
 const imageMimeTypes = new Map([
@@ -82,6 +83,8 @@ async function readJson(req, limit = 230 * 1024 * 1024) {
 }
 
 function yamlValue(value) {
+  if (typeof value === 'number' && Number.isFinite(value)) return String(value);
+  if (typeof value === 'boolean') return String(value);
   return JSON.stringify(String(value ?? ''));
 }
 
@@ -226,7 +229,7 @@ async function sendManagedImage(res, imageUrl) {
 async function getConfig() {
   const [siteText, themeText] = await Promise.all([
     readFile(path.join(rootDir, '_config.yml'), 'utf8'),
-    readFile(path.join(rootDir, '_config.YoruKumo.yml'), 'utf8')
+    readFile(themeConfigPath, 'utf8')
   ]);
   return {
     site: Object.fromEntries(siteFields.map(key => [key, findScalar(siteText, key)])),
@@ -238,21 +241,25 @@ async function getConfig() {
 
 async function saveConfig(payload) {
   let siteText = await readFile(path.join(rootDir, '_config.yml'), 'utf8');
-  let themeText = await readFile(path.join(rootDir, '_config.YoruKumo.yml'), 'utf8');
+  let themeText = await readFile(themeConfigPath, 'utf8');
   for (const key of siteFields) {
     if (Object.hasOwn(payload.site || {}, key) && String(findScalar(siteText, key)) !== String(payload.site[key] ?? '')) {
       siteText = patchScalar(siteText, key, payload.site[key]);
     }
   }
   for (const key of themeFields) {
-    if (Object.hasOwn(payload.theme || {}, key) && String(findScalar(themeText, key)) !== String(payload.theme[key] ?? '')) {
-      themeText = patchScalar(themeText, key, payload.theme[key]);
+    if (!Object.hasOwn(payload.theme || {}, key)) continue;
+    let requestedValue = payload.theme[key];
+    if (key === 'hue') {
+      requestedValue = Number(requestedValue);
+      if (!Number.isFinite(requestedValue) || requestedValue < 0 || requestedValue > 360) throw new Error('主题色相必须在 0–360 之间。');
     }
+    if (String(findScalar(themeText, key)) !== String(requestedValue ?? '')) themeText = patchScalar(themeText, key, requestedValue);
   }
   for (const key of imageFields) {
     if (!Object.hasOwn(payload.images || {}, key)) continue;
     const imageUrl = String(payload.images[key] || '').trim();
-    if (!imageUrl && key !== 'about.avatar') throw new Error(`${key} 必须选择图片。`);
+    if (!imageUrl && key !== 'avatar') throw new Error(`${key} 必须选择图片。`);
     if (imageUrl) {
       const absolute = resolveImageUrl(imageUrl);
       await stat(absolute);
@@ -266,7 +273,7 @@ async function saveConfig(payload) {
   }
   await Promise.all([
     writeFile(path.join(rootDir, '_config.yml'), siteText, 'utf8'),
-    writeFile(path.join(rootDir, '_config.YoruKumo.yml'), themeText, 'utf8')
+    writeFile(themeConfigPath, themeText, 'utf8')
   ]);
 }
 
@@ -293,9 +300,15 @@ async function createPost(payload) {
   try { await stat(postFile); throw new Error('同名文章已存在。'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   const tags = Array.isArray(payload.tags) ? payload.tags.map(tag => String(tag).trim()).filter(Boolean).slice(0, 12) : [];
   const categories = Array.isArray(payload.categories) ? payload.categories.map(tag => String(tag).trim()).filter(Boolean).slice(0, 6) : [];
+  const cover = String(payload.cover || '').trim();
+  if (cover) {
+    const coverPath = resolveImageUrl(cover);
+    await stat(coverPath);
+  }
   const frontMatter = ['---', `title: ${yamlValue(title)}`, `date: ${yamlValue(new Date().toISOString())}`];
   if (tags.length) frontMatter.push('tags:', ...tags.map(tag => `  - ${yamlValue(tag)}`));
   if (categories.length) frontMatter.push('categories:', ...categories.map(tag => `  - ${yamlValue(tag)}`));
+  if (cover) frontMatter.push('photos:', `  - ${yamlValue(cover)}`);
   frontMatter.push('---', '', content.replace(/^---\s*[\s\S]*?---\s*/u, ''), '');
   const assets = Array.isArray(payload.assets) ? payload.assets : [];
   if (assets.length > 30) throw new Error('一次最多上传 30 个素材。');

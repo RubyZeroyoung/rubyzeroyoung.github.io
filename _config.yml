@@ -93,4 +93,7 @@ feed:
   order_by: -date
 
 # Theme
-theme: YoruKumo
+theme: vivia
+
+archive_generator:
+  per_page: 0
