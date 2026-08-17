@@ -1,5 +1,5 @@
 import http from 'node:http';
-import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, stat, readdir } from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
@@ -20,7 +20,14 @@ const staticFiles = new Map([
 ]);
 
 const siteFields = ['title', 'subtitle', 'description', 'author', 'email', 'url'];
-const themeFields = ['title', 'swiper.title', 'swiper.image', 'about.name', 'about.description', 'about.email', 'about.github'];
+const themeFields = ['title', 'swiper.title', 'about.name', 'about.description', 'about.email', 'about.github'];
+const imageFields = ['favicon', 'swiper.image', 'about.avatar'];
+const imageRoot = path.join(rootDir, 'source', 'images');
+const imageExtensions = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.ico']);
+const imageMimeTypes = new Map([
+  ['.png', 'image/png'], ['.jpg', 'image/jpeg'], ['.jpeg', 'image/jpeg'],
+  ['.gif', 'image/gif'], ['.webp', 'image/webp'], ['.svg', 'image/svg+xml'], ['.ico', 'image/x-icon']
+]);
 
 function json(res, status, data, extraHeaders = {}) {
   const body = JSON.stringify(data);
@@ -155,6 +162,67 @@ function patchMenu(text, menu) {
   return lines.join('\n');
 }
 
+function resolveImageUrl(imageUrl) {
+  const value = String(imageUrl || '').trim();
+  if (!value.startsWith('/images/') || value.includes('..') || value.includes('\\')) {
+    throw new Error(`图片必须来自站点图片库：${value}`);
+  }
+  const relative = decodeURIComponent(value.slice('/images/'.length));
+  const resolved = path.resolve(imageRoot, ...relative.split('/'));
+  if (resolved !== imageRoot && !resolved.startsWith(`${imageRoot}${path.sep}`)) throw new Error('图片路径越界。');
+  if (!imageExtensions.has(path.extname(resolved).toLowerCase())) throw new Error('不支持的站点图片类型。');
+  return resolved;
+}
+
+async function listImages() {
+  const images = [];
+  async function visit(directory, prefix = '') {
+    const entries = await readdir(directory, { withFileTypes: true });
+    for (const entry of entries) {
+      if (entry.name.startsWith('.')) continue;
+      const relative = prefix ? `${prefix}/${entry.name}` : entry.name;
+      const absolute = path.join(directory, entry.name);
+      if (entry.isDirectory()) await visit(absolute, relative);
+      if (entry.isFile() && imageExtensions.has(path.extname(entry.name).toLowerCase())) {
+        const details = await stat(absolute);
+        images.push({ name: entry.name, url: `/images/${relative.replaceAll('\\', '/')}`, size: details.size });
+      }
+    }
+  }
+  await visit(imageRoot);
+  return images.sort((a, b) => a.url.localeCompare(b.url, 'zh-CN'));
+}
+
+function safeSiteImageName(value) {
+  const name = String(value || '').trim();
+  if (path.basename(name) !== name || name.includes('..') || !/^[\p{L}\p{N}][\p{L}\p{N}._-]{0,119}$/u.test(name)) {
+    throw new Error('图片文件名只能包含文字、数字、点、下划线和短横线。');
+  }
+  if (!imageExtensions.has(path.extname(name).toLowerCase())) throw new Error('只支持 PNG、JPG、GIF、WebP、SVG 和 ICO。');
+  return name;
+}
+
+async function uploadSiteImage(payload) {
+  const name = safeSiteImageName(payload.name);
+  const match = /^data:image\/[A-Za-z0-9.+-]+;base64,([A-Za-z0-9+/=]+)$/.exec(String(payload.data || ''));
+  if (!match) throw new Error('图片数据无效。');
+  const data = Buffer.from(match[1], 'base64');
+  if (data.length > 20 * 1024 * 1024) throw new Error('站点图片不能超过 20 MB。');
+  const directory = path.join(imageRoot, 'site');
+  await mkdir(directory, { recursive: true });
+  const destination = path.join(directory, name);
+  await writeFile(destination, data, { flag: 'wx' });
+  return { name, url: `/images/site/${name}`, size: data.length };
+}
+
+async function sendManagedImage(res, imageUrl) {
+  const absolute = resolveImageUrl(imageUrl);
+  await stat(absolute);
+  const contentType = imageMimeTypes.get(path.extname(absolute).toLowerCase()) || 'application/octet-stream';
+  res.writeHead(200, { 'Content-Type': contentType, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+  createReadStream(absolute).pipe(res);
+}
+
 async function getConfig() {
   const [siteText, themeText] = await Promise.all([
     readFile(path.join(rootDir, '_config.yml'), 'utf8'),
@@ -163,6 +231,7 @@ async function getConfig() {
   return {
     site: Object.fromEntries(siteFields.map(key => [key, findScalar(siteText, key)])),
     theme: Object.fromEntries(themeFields.map(key => [key, findScalar(themeText, key)])),
+    images: Object.fromEntries(imageFields.map(key => [key, findScalar(themeText, key)])),
     menu: readMenu(themeText)
   };
 }
@@ -179,6 +248,16 @@ async function saveConfig(payload) {
     if (Object.hasOwn(payload.theme || {}, key) && String(findScalar(themeText, key)) !== String(payload.theme[key] ?? '')) {
       themeText = patchScalar(themeText, key, payload.theme[key]);
     }
+  }
+  for (const key of imageFields) {
+    if (!Object.hasOwn(payload.images || {}, key)) continue;
+    const imageUrl = String(payload.images[key] || '').trim();
+    if (!imageUrl && key !== 'about.avatar') throw new Error(`${key} 必须选择图片。`);
+    if (imageUrl) {
+      const absolute = resolveImageUrl(imageUrl);
+      await stat(absolute);
+    }
+    if (String(findScalar(themeText, key)) !== imageUrl) themeText = patchScalar(themeText, key, imageUrl);
   }
   if (payload.menu) {
     const currentMenu = readMenu(themeText).map(item => ({ label: item.label, url: item.url }));
@@ -337,6 +416,9 @@ async function handleApi(req, res, url) {
   if (url.pathname === '/api/session' && req.method === 'GET') {
     return json(res, 200, { csrfToken }, { 'Set-Cookie': `blog_admin_csrf=${csrfToken}; Path=/; SameSite=Strict` });
   }
+  if (url.pathname === '/api/images' && req.method === 'GET') return json(res, 200, { images: await listImages() });
+  if (url.pathname === '/api/images' && req.method === 'POST') return json(res, 201, await uploadSiteImage(await readJson(req, 28 * 1024 * 1024)));
+  if (url.pathname === '/api/image' && req.method === 'GET') return await sendManagedImage(res, url.searchParams.get('url'));
   if (url.pathname === '/api/config' && req.method === 'GET') return json(res, 200, await getConfig());
   if (url.pathname === '/api/config' && req.method === 'PUT') {
     await saveConfig(await readJson(req));

@@ -1,6 +1,6 @@
 # 红玉个人主页的 YoruKumo 主题配置
 
-favicon: /images/favicon.ico
+favicon: /images/site/favicon.ico
 logo:
 title: 红玉
 
@@ -12,7 +12,7 @@ menu:
   About: /about/
 
 swiper:
-  image: /images/hero-game-design.png
+  image: /images/site/hero-game-design.png
   title: 红玉的游戏设计与创作记录
 
 layout:
@@ -31,7 +31,7 @@ footer:
 about:
   name: 红玉
   description: 游戏设计师，关注玩家体验、系统设计与项目复盘。
-  avatar:
+  avatar: /images/avatar.jpg
   email: ruby-zeroyoung@foxmail.com
   wechat:
   qq:

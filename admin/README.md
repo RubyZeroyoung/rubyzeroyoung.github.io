@@ -21,6 +21,7 @@ node admin/server.mjs
 
 ## 能做什么
 
+- 在“外观与图片”中统一选择或上传 YoruKumo 的首页头图、头像和站点图标；图片集中保存在 `source/images/`。
 - 编辑 `_config.yml` 与 `_config.YoruKumo.yml` 中的常用白名单字段和导航菜单。
 - 新建或载入 Markdown 文章，并把图片、视频、PDF、ZIP 等素材写入文章资源目录。
 - 执行 `npm.cmd run check` 完整构建检查。
@@ -35,5 +36,6 @@ node admin/server.mjs
 - 发布前必须先构建和预览，预览 15 分钟后失效；文件状态变化后必须重新预览。
 - `public/`、`node_modules/`、`db.json`、`.env`、私钥及疑似凭据文件不会出现在可提交项中。
 - 所有外部命令都通过程序和参数数组调用，不拼接用户输入到命令行。
+- 站点图片上传上限为 20 MB，仅接受 PNG、JPG、GIF、WebP、SVG 与 ICO；配置值只能指向 `source/images/` 中实际存在的文件。
 
 管理台并不替代 GitHub 的账号验证。如果本机尚未登录 GitHub，推送阶段会失败并在日志中显示原因；完成 Git 凭据登录后重新发布即可。

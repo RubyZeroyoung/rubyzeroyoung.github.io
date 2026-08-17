@@ -25,7 +25,7 @@
 - Dependabot 每周分组检查 npm 与 GitHub Actions 依赖更新。
 - GitHub 用户名为 `RubyZeroyoung`，用户主页仓库为 `rubyzeroyoung.github.io`，规范站点地址为 `https://rubyzeroyoung.github.io`。
 - 正式视觉主题改为 YoruKumo；主题没有可靠 npm 发布，故固定上游提交 `c9099014e2b2c4bb8f9aaddf06ca8d942e214c5c` 并将源码内置于 `themes/YoruKumo/`。
-- 主题横幅使用原创 `themes/YoruKumo/source/images/hero-game-design.png`，由内置 imagegen 生成；上游动漫角色横幅和头像不作为用户身份素材。
+- YoruKumo 的站点级图片统一由管理台配置并保存在 `source/images/`：首页头图、头像和 favicon 不再依赖主题目录的隐藏兜底；文章配图仍随文章资源目录管理。
 - 构建检查由 `tools/verify-build.mjs` 统一执行：拒绝 Hexo 日志中的假成功 `ERROR`、检查入口页，并验证生成 HTML 中的本地图片/CSS/JS 引用。
 - 远程仓库中恢复出的 4 篇历史文章及 63 个资源文件必须保留；文章使用 post asset folder，依赖 `scripts/markdown-image-paths.js` 转换编辑器友好的图片路径。
 - RSS、Atom 与 JSON Feed 均继续生成。
@@ -55,3 +55,4 @@
 - 旧站根目录中的 HTML、CSS、JS 和文章资源副本属于可再生成产物，合并时已从最新树移除；原始版本仍可从 Git 历史恢复，百度验证文件已迁入 `source/` 以继续发布。
 - 本地管理台位于 `admin/`，通过 `npm run admin` 启动并只监听 `127.0.0.1:4173`；支持白名单配置编辑、Markdown 与素材上传、构建检查、Git 变更勾选及推送，不部署到公开站点。
 - 管理台发布必须先通过 `npm run check` 并生成 15 分钟有效的变更预览；Git 状态采用 NUL 分隔与非转义中文路径，只提交本次勾选文件，避免夹带既有暂存内容。
+- 用户要求管理台以内容可读性为先；界面采用固定导航、分区页面、真实图片预览和清晰操作层级，站点图片修改必须能在“外观与图片”中完成并立即预览。
