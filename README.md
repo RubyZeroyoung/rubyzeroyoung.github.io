@@ -22,6 +22,14 @@ npx hexo new page "页面名称"
 
 文章与页面源码位于 `source/`，必须提交到 GitHub。`public/` 和 `node_modules/` 可以重新生成，不应提交。
 
+## 图形化管理
+
+```powershell
+npm run admin
+```
+
+浏览器打开 `http://127.0.0.1:4173`，可以编辑常用站点配置、创建或上传 Markdown 文章与素材，并在完整构建通过后勾选变更、一键提交和推送。管理台只监听本机地址，不会随公开站点部署；详细安全边界见 `admin/README.md`。
+
 ## 构建
 
 ```powershell

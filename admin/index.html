@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>红玉 · 博客管理台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient one"></div><div class="ambient two"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">红</span><div><strong>博客管理台</strong><small>RubyZeroyoung / Hexo</small></div></div>
+    <div class="status"><span id="statusDot"></span><span id="statusText">正在连接本地服务</span></div>
+  </header>
+  <main>
+    <aside>
+      <p class="eyebrow">WORKSPACE</p>
+      <nav>
+        <button class="nav-item active" data-view="overview"><span>⌂</span>总览</button>
+        <button class="nav-item" data-view="config"><span>⚙</span>网页配置</button>
+        <button class="nav-item" data-view="post"><span>✦</span>新建文章</button>
+        <button class="nav-item" data-view="publish"><span>↑</span>构建与发布</button>
+      </nav>
+      <div class="local-note"><b>本机模式</b><p>服务仅监听 127.0.0.1，外部设备无法访问。</p></div>
+    </aside>
+    <section class="content">
+      <div class="view active" id="overview">
+        <div class="hero"><p class="eyebrow">PERSONAL SITE CONTROL</p><h1>把创作留给你，<br><em>重复操作交给工具。</em></h1><p>配置主页、整理文章、检查变更并发布到 GitHub Pages。</p><div class="hero-actions"><button class="primary" data-go="post">写一篇文章</button><button class="ghost" data-go="publish">检查并发布</button></div></div>
+        <div class="quick-grid"><button class="quick" data-go="config"><span>01</span><b>调整主页信息</b><small>站点标题、介绍、菜单与联系方式</small></button><button class="quick" data-go="post"><span>02</span><b>上传 Markdown</b><small>创建文章并附带图片等素材</small></button><button class="quick" data-go="publish"><span>03</span><b>安全发布</b><small>构建通过后，逐项确认提交内容</small></button></div>
+      </div>
+      <div class="view" id="config">
+        <div class="page-head"><div><p class="eyebrow">SITE SETTINGS</p><h2>网页配置</h2><p>只编辑常用字段，原配置中的注释和高级选项会被保留。</p></div><button class="primary" id="saveConfig">保存配置</button></div>
+        <form id="configForm"><section class="panel"><h3>站点信息</h3><div class="form-grid" id="siteFields"></div></section><section class="panel"><h3>首页与个人信息</h3><div class="form-grid" id="themeFields"></div></section><section class="panel"><div class="section-head"><h3>导航菜单</h3><button type="button" class="small-btn" id="addMenu">＋ 添加</button></div><div id="menuList"></div></section></form>
+      </div>
+      <div class="view" id="post">
+        <div class="page-head"><div><p class="eyebrow">NEW STORY</p><h2>新建文章</h2><p>直接写作或载入 Markdown；素材会放进对应文章目录。</p></div></div>
+        <form id="postForm" class="panel"><div class="form-grid"><label><span>文章标题</span><input name="title" required maxlength="120" placeholder="例如：开放世界的关卡节奏"></label><label><span>文件名</span><input name="slug" maxlength="80" placeholder="例如：open-world-level-rhythm"></label><label><span>标签（逗号分隔）</span><input name="tags" placeholder="关卡设计, 玩家体验"></label><label><span>分类（逗号分隔）</span><input name="categories" placeholder="设计笔记"></label></div><div class="editor-tools"><label class="file-btn">载入 Markdown<input type="file" id="markdownFile" accept=".md,.markdown,text/markdown"></label><label class="file-btn">添加素材<input type="file" id="assetFiles" multiple accept="image/*,video/mp4,video/webm,.pdf,.zip"></label><span id="assetSummary">未选择素材 · 单个 ≤ 100 MB，总计 ≤ 160 MB</span></div><label class="wide"><span>正文（Markdown）</span><textarea name="content" rows="18" placeholder="# 从这里开始写…"></textarea></label><div class="form-actions"><button type="submit" class="primary">创建文章</button></div></form>
+      </div>
+      <div class="view" id="publish">
+        <div class="page-head"><div><p class="eyebrow">BUILD & SHIP</p><h2>构建与发布</h2><p>先执行完整构建检查，再由你选择本次提交的文件。</p></div><button class="primary" id="preparePublish">构建并预览变更</button></div>
+        <section class="panel"><div class="section-head"><h3>待发布变更</h3><span class="badge" id="changeCount">尚未检查</span></div><div id="changes" class="empty">点击“构建并预览变更”开始。</div><div class="commit-row"><input id="commitMessage" placeholder="提交说明，例如：发布新的关卡设计文章"><button class="primary" id="confirmPublish" disabled>确认并发布</button></div></section>
+        <section class="panel terminal-panel"><div class="section-head"><h3>运行日志</h3><button class="small-btn" id="clearLogs">清空</button></div><pre id="logs">等待任务…</pre></section>
+      </div>
+      <div class="toast" id="toast"></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
