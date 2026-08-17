@@ -1,0 +1,95 @@
+# Site
+title: 红玉
+subtitle: 游戏设计与创作记录
+description: 红玉的个人主页，记录游戏设计、项目实践与思考。
+keywords:
+  - 游戏设计
+  - 独立游戏
+  - 个人作品
+author: 红玉
+language: zh-CN
+timezone: Asia/Shanghai
+
+# URL
+url: https://rubyzeroyoung.github.io
+root: /
+permalink: :year/:month/:day/:title/
+permalink_defaults:
+pretty_urls:
+  trailing_index: false
+  trailing_html: false
+
+# Directory
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+
+# Writing
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: ""
+filename_case: 0
+render_drafts: false
+post_asset_folder: true
+relative_link: false
+future: true
+syntax_highlighter: highlight.js
+highlight:
+  line_number: true
+  auto_detect: false
+  tab_replace: ""
+  wrap: true
+  hljs: false
+
+marked:
+  prependRoot: true
+  postAsset: true
+
+# Home page
+index_generator:
+  path: ""
+  per_page: 10
+  order_by: -date
+
+# Category & Tag
+default_category: 随笔
+category_map:
+tag_map:
+
+# Metadata elements
+meta_generator: true
+
+# Date / Time format
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+updated_option: mtime
+
+# Pagination
+per_page: 10
+pagination_dir: page
+
+# Feed
+feed:
+  type:
+    - atom
+    - rss2
+  path:
+    - atom.xml
+    - rss.xml
+  limit: 20
+  content: true
+  content_limit: 140
+  content_limit_delim: " "
+  order_by: -date
+
+# Theme
+theme: YoruKumo

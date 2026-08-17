@@ -1,0 +1,52 @@
+# 项目记忆
+
+## 项目概况
+
+- 项目名：Blog
+- 工作区：`G:\Blog`
+- 创建日期：2026-08-17
+- 当前状态：Hexo 项目已搭建并通过本地、桌面浏览器和移动端验证；目标 GitHub 仓库已存在并已读取远程历史，正在合并新架构与旧文章源码。
+
+## 已确认目标
+
+- 使用 Hexo 搭建个人主页。
+- 源码托管在 GitHub。
+- 构建过程由 GitHub 托管和自动执行。
+- 站点通过 GitHub Pages 对外发布。
+
+## 架构决策
+
+- 已确认使用单一 GitHub 用户主页仓库 `<username>.github.io`；`main` 保存 Hexo 源码，GitHub Actions 使用 Node.js 24 LTS 执行 `npm ci` 与 Hexo 构建，再通过 GitHub Pages 官方 artifact 流程发布 `public/`。
+- 不提交 `public/`、不维护 `gh-pages` 构建分支，也不使用 `hexo-deployer-git`；构建产物由 GitHub Actions/Pages 托管。
+- 使用 `package-lock.json` 固定依赖，确保本地与云端构建可复现。
+- 使用 Hexo 8.1.2；Node 主版本同时由 `.nvmrc`、`package.json` engines 和 Actions 约束为 24。
+- 初始主题使用 npm 管理的官方 Landscape，先保证发布链路稳定，后续再选择正式视觉主题。
+- GitHub Actions 在 Pull Request 和 `main` 推送时构建，仅在推送到 `main` 时发布；构建后额外检查 `public/index.html`，防止空产物假通过。
+- Dependabot 每周分组检查 npm 与 GitHub Actions 依赖更新。
+- GitHub 用户名为 `RubyZeroyoung`，用户主页仓库为 `rubyzeroyoung.github.io`，规范站点地址为 `https://rubyzeroyoung.github.io`。
+- 正式视觉主题改为 YoruKumo；主题没有可靠 npm 发布，故固定上游提交 `c9099014e2b2c4bb8f9aaddf06ca8d942e214c5c` 并将源码内置于 `themes/YoruKumo/`。
+- 主题横幅使用原创 `themes/YoruKumo/source/images/hero-game-design.png`，由内置 imagegen 生成；上游动漫角色横幅和头像不作为用户身份素材。
+- 构建检查由 `tools/verify-build.mjs` 统一执行：拒绝 Hexo 日志中的假成功 `ERROR`、检查入口页，并验证生成 HTML 中的本地图片/CSS/JS 引用。
+- 远程仓库中恢复出的 4 篇历史文章及 63 个资源文件必须保留；文章使用 post asset folder，依赖 `scripts/markdown-image-paths.js` 转换编辑器友好的图片路径。
+- RSS、Atom 与 JSON Feed 均继续生成。
+
+## 待确认项
+
+- 是否购买和绑定真正的自定义域名；`robby.github.io` 属于 GitHub 用户命名空间，不能作为当前账户的自定义域名使用。
+- 正式个人头像或 Logo；当前关于页使用“红”字占位。
+
+## 外部资源位置
+
+- 站点仓库：https://github.com/RubyZeroyoung/rubyzeroyoung.github.io
+- YoruKumo 上游：https://github.com/AsukaCC/YoruKumo
+- YoruKumo 上游 Git 元数据临时备份：`C:\Users\YANGJI~1\AppData\Local\Temp\codex-yorukumo-c9099014-git`。
+
+## 踩坑与用户纠正
+
+- 当前 Windows PowerShell 执行策略会阻止 `npm.ps1`，本项目操作应使用 `npm.cmd`，无需修改系统执行策略。
+- Hexo 8 项目的 `package.json` 必须包含 `hexo.version` 元数据；缺失时 `hexo generate` 可能只显示帮助却返回成功，因此 CI 还必须验证 `public/index.html` 存在。
+- 本机未安装 GitHub CLI，也未配置 Git 提交者身份；GitHub 远程创建与首次提交需要用户提供账号和提交邮箱，或先完成相应登录配置。
+- 项目级 Git 身份已配置为用户提供的姓名与邮箱；不要改写全局 Git 身份。
+- YoruKumo 上游遗漏了 `image-size` 依赖声明，而该包当前所有版本均有未修复高危拒绝服务公告；本站移除了本地图片尺寸自动探测，保留显式尺寸功能，避免引入该依赖。
+- YoruKumo 首页摘要原本会显示 HTML 标签；本站在 `index.ejs` 与 `posts.ejs` 中使用 `strip_html` 修复。
+- 目标 GitHub 仓库不是空仓库，已有 48 次提交和旧站构建产物；禁止强制推送，必须保留历史并迁移恢复出的文章源码。
