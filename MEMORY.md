@@ -32,6 +32,7 @@
 - 构建检查由 `tools/verify-build.mjs` 统一执行：拒绝 Hexo 日志中的假成功 `ERROR`、检查入口页，并验证生成 HTML 中的本地图片/CSS/JS 引用。
 - 远程仓库中恢复出的 4 篇历史文章及 63 个资源文件必须保留；文章使用 post asset folder，依赖 `scripts/markdown-image-paths.js` 转换编辑器友好的图片路径。
 - RSS、Atom 与 JSON Feed 均继续生成。
+- 文章 Front Matter 使用可选整数 `weight` 控制主页顺序：权重从高到低，同权重按日期从新到旧，缺省视为 `0`；分类、归档、侧栏最新文章和订阅源继续按时间排序。管理台新建文章必须同步写入该字段。
 
 ## 待确认项
 

@@ -346,6 +346,7 @@ $('#postForm').addEventListener('submit', async event => {
     const payload = {
       title: form.get('title'), slug: form.get('slug'), content: form.get('content'),
       cover: form.get('cover'),
+      weight: Number(form.get('weight') || 0),
       tags: form.get('tags').split(',').map(value => value.trim()).filter(Boolean),
       categories: form.get('categories').split(',').map(value => value.trim()).filter(Boolean), assets
     };

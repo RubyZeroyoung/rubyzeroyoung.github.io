@@ -300,12 +300,14 @@ async function createPost(payload) {
   try { await stat(postFile); throw new Error('同名文章已存在。'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   const tags = Array.isArray(payload.tags) ? payload.tags.map(tag => String(tag).trim()).filter(Boolean).slice(0, 12) : [];
   const categories = Array.isArray(payload.categories) ? payload.categories.map(tag => String(tag).trim()).filter(Boolean).slice(0, 6) : [];
+  const weight = Number(payload.weight ?? 0);
+  if (!Number.isSafeInteger(weight) || weight < -9999 || weight > 9999) throw new Error('文章权重须为 -9999–9999 之间的整数。');
   const cover = String(payload.cover || '').trim();
   if (cover) {
     const coverPath = resolveImageUrl(cover);
     await stat(coverPath);
   }
-  const frontMatter = ['---', `title: ${yamlValue(title)}`, `date: ${yamlValue(new Date().toISOString())}`];
+  const frontMatter = ['---', `title: ${yamlValue(title)}`, `date: ${yamlValue(new Date().toISOString())}`, `weight: ${weight}`];
   if (tags.length) frontMatter.push('tags:', ...tags.map(tag => `  - ${yamlValue(tag)}`));
   if (categories.length) frontMatter.push('categories:', ...categories.map(tag => `  - ${yamlValue(tag)}`));
   if (cover) frontMatter.push('photos:', `  - ${yamlValue(cover)}`);

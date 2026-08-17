@@ -28,6 +28,7 @@ node admin/server.mjs
 - 在“外观与图片”中统一选择或上传 Vivia 的首页横幅、头像和站点图标，并调整主题色；图片集中保存在 `source/images/`。
 - 编辑 `_config.yml` 与 `_config.vivia.yml` 中的常用白名单字段和导航菜单。
 - 新建文章时可从站点图片库选择 Vivia 首页封面。
+- 新建文章时可设置首页权重；数值越大越靠前，默认 `0`，同权重按发布日期从新到旧排列。
 - 新建或载入 Markdown 文章，并把图片、视频、PDF、ZIP 等素材写入文章资源目录。
 - 执行 `npm.cmd run check` 完整构建检查。
 - 查看 Git 变更清单，逐项勾选后提交并推送到 `origin/main`。
